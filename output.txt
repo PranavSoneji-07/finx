@@ -1,0 +1,150 @@
+Initializing TradingRAG at ./news_db...
+Database already contains 2500 articles. Skipping indexing for speed.
+
+--- Generating Gaussian Signal ---
+Retrieving news for 'market economy finance' before 2000-01-10...
+
+--- Generating Power Law Signal ---
+Retrieving news for 'financial risk crash anomaly debt' before 2000-01-10...
+
+============================================================
+GAUSSIAN SIGNAL (Top 15 - Mainstream):
+- Title: THE MARKETS: Market Place -- Hail to the Fed Chief (for Now, at Least); Can Greenspan Maintain Investor Support if the Economy Sputters?
+Summary: THE best time to leave the stage, the theory holds, is when the audience is clamoring for more. Alan Greenspan, chairman of the Federal Reserve Board and a man currently beloved by investors, is about to test that theory.    President Clinton yesterday nominated Mr. Greenspan to a fourth term as chairman of the nation's central bank, well ahead of the June 20 expiration of his current term. The nomination, which was surprising only in its timing, was enthusiastically received by stock and bond market strategists who give Mr. Greenspan much of the credit for the prosperity enjoyed by most investors and consumers in the United States.   
+- Title: In Stock Market, a Revolutionary Shift on Risk
+Summary:  Looking Ahead to Century 21 
+- Title: Market Analyst Concedes Recession Forecast Was Off
+Summary: It is best to offer regrets 
+
+quickly and keep them short, and that is what Edward Yardeni did this week.    Mr. Yardeni, the chief economist at Deutsche Bank Securities, had predicted that Year 2000 computer problems would cause a recession this year by disrupting global supply chains, collapsing earnings expectations for thousands of companies and popping the stock market bubble.  
+- Title: Optimist Then. Optimist Now.
+Summary: Market Insight question-and-answer article with Laszlo Birinyl Jr, who runs his own research firm and serves as global strategist for Deutsche Bank Securities; Birinyl last year correctly forecast levels that came close to what markets actually did in 1999; discusses his 1999 forecasts; photo (M)
+- Title: BUSINESS DIGEST
+Summary:  Business Day, Part Two: The Year in the Markets  The story of the financial markets in 1999 was of stocks that flew higher than at any time over the last decade. Enough of them soared that the major market indexes all closed the year at record highs.   
+- Title: Reckonings; Once And Again
+Summary: Paul Krugman Op-Ed column ruminates about the world economy at start of new century (M)
+- Title: THE MARKETS: CURRENCIES
+Summary: Euro gains on dollar, heading into its first anniversary as currency; graphs (S)
+- Title: Heartens Give Stock Market a Lift
+Summary: Russian stock prices rise to their highest levels since 1998 economic collapse in expectation that Vladimir V Putin, new acting president, will revive stalled economic reforms (M)
+- Title: Defanging the Great Inflationary Forces
+Summary: Louis Uchitelle Economic View column on failure of jump in oil prices, strong consumer demand and labor shortage to greatly spur United States inflation; questions why bond traders and Federal Reserve remain convinced that robust economy will spur inflation; warns Federal Reserve tactic of driving up interest rates in anticipation of inflation endangers economy; graph of crude oil prices (M)
+- Title: Stock Offerings This Week
+Summary: The following equity and convertible debt offerings are expected this week:
+- Title: Growing Market Offers Huge Potential â€” but Also Peril : Globalization's Double Edge
+Summary:  Looking Ahead to Century 21 
+- Title: Reckonings; A Leap in the Dark
+Summary: Economists have a rather Zen-like view of stocks. They believe that investors are rational, and that stock prices are therefore unpredictable. It sounds peculiar, but the logic is ironclad. Rational investors would take into account everything they know -- all the information available about where profits, interest rates, technology and so on are going -- when buying or selling stock. So stock prices would already reflect all available knowledge, and would change only when new information came in. And new information is, by definition, unpredictable -- otherwise it wouldn't be new -- which means that changes in stock prices would be unpredictable too. Q.E.D.    Except, of course, that real investors aren't entirely rational. Being human, they are driven by fear, greed and the madness of crowds. In principle this should create patterns in stock prices, and in principle you can use those patterns to outperform the market. Good luck. But while it may be very hard to tell whether the market is overvalued or undervalued (remember that Alan Greenspan warned of ''irrational exuberance'' when the Dow was at about 6,500), one thing is for sure: It fluctuates more than it should. That is, instead of rising or falling only when there is real news about the future, stocks surge and plunge for no good reason. People sell because other people are selling, or buy because other people are buying. (It's called ''momentum investing'' when the market is rising; it's called ''panic'' when the market is falling.) And as a result it's more a series of random leaps than a random walk.  
+- Title: Economic Thinking Finds a Free Market
+Summary: WILL the forces of globalism continue to push the world toward American-style capitalism?    As the 21st century begins, advocates of the free market have no doubt that they have won the economic argument. Socialism is dead. Moreover, as a means of creating wealth and material progress, American capitalism seems to be clearly superior to the Asian variety, with its greater level of government planning, or the European version, with its emphasis on social welfare and protection of workers from losing their jobs.  
+- Title: THE MARKETS: Market Place; Growing Number of Companies Choose Not to Offer Dividends
+Summary: A growing portion of corporate America appears to be concluding that dividends are no longer needed to attract investors and are therefore an unnecessary cost of doing business. Fewer companies are raising dividends, and more and more major companies do not bother to pay them at all.    Dividends used to be a virtual requirement to convince investors that a company was successful and worthy of investment. Some institutional investors were barred from buying stocks that did not pay dividends.  
+- Title: Toward Dow 3,000,000 and Other Millennial Ruminations
+Summary: Floyd Norris column offers review of stock market of last 100 years; says American public fell in and out of love with stock market at least twice during that time, before ending century completely enraptured with possibility of wealth via Wall Street; graphs and charts (M)
+------------------------------
+POWER LAW SIGNAL (Top 50 - Tail Risks):
+[Found 50 signals]
+- Title: Warning of Earnings Shortfall Sends BMC Software Shares Tumbling
+Summary: January 05, 2000
+- Title: In Stock Market, a Revolutionary Shift on Risk
+Summary:  Looking Ahead to Century 21 
+- Title: Stock Offerings This Week
+Summary: The following equity and convertible debt offerings are expected this week:
+- Title: I.M.F. CALLS FOR INDONESIAN ACTION
+Summary: The International Monetary Fund, which is leading a multibillion dollar bailout for Indonesia, called for Bank Indonesia to take corrective action on problems highlighted in a critical report prepared by an independent audit. The I.M.F.'s Indonesia representative, John Dodsworth, said the agency was waiting to see what corrective measures Bank Indonesia would take in response to an audit conducted by the government's Supreme Audit Board. The audit revealed that the central bank was near insolvency and that it had mishandled government funds to ailing banks in late 1997 and the first half of 1998.  
+- Title: Consumer Borrowing Surged in November
+Summary: Federal Reserve figures show borrowing by US consumers ballooned in November; consumer credit rose by $15.6 billion to $1.39 trillion; borrowing rose at annual rate of 13.7 percent, compared with rate of 4.6 percent in October and 5.3 percent for all of 1998 (S)
+- Title: Year 2000 Flaw Found in Credit Software
+Summary: Credit card companies, banks and federal regulators were alerted yesterday to a Year 2000 flaw that causes purchases to be charged more than once to a customer's account, the President's Council on Year 2000 Conversion and the companies involved said yesterday.    So far, it appears that the number of mistaken charges is in the thousands, a small fraction of the tens of millions of credit card transactions on an average January day, according to the companies.   
+- Title: BUSINESS DIGEST
+Summary:  Stock Prices Fall Sharply; Nasdaq Index Is Down 5.6%  Stock prices fell sharply in the United States and Europe, with the main American gauges falling by at least 3 percent. Concerns over higher interest rates, end-of-year tax moves and investing strategies were cited as factors in the decline.  
+- Title: A Financial Lesson In Harsh Storms
+Summary: Insurers, hurt by falling premiums, hope that storms that swept across Europe last week will give them standing to raise insurance rates; claims from these and other natural disasters last year will probably increase premiums by 5 to 15 percent (S)
+- Title: Market Analyst Concedes Recession Forecast Was Off
+Summary: It is best to offer regrets quickly and keep them short, and that is what Edward Yardeni did this week.    Mr. Yardeni, the chief economist at Deutsche Bank Securities, had predicted that Year 2000 computer problems would cause a recession this year by disrupting global supply chains, collapsing earnings expectations for thousands of companies and popping the stock market bubble.  
+- Title: Credit Offerings This Week
+Summary: The Treasury's schedule of financing this week includes today's regular weekly auction of new three-  and six-month bills and a 52-week bill being auctioned on Tuesday.    At the close of the New York cash market on Friday, traders said, the rate on the outstanding three-month bill was 5.16 percent and on the six-month issue, 5.48 percent. The rate for the 52-week bill was 5.63 percent.  
+- Title: Key Rates
+Summary: In percent             Yesterday   Day Ago   Year Ago       Prime rate   8.50   8.50   8.50        Discount rate   5.00   5.00   5.00        Federal funds   5.56   5.54   4.74        3-month T-bills   5.22   5.23   4.35        6-month T-bills   5.41   5.42   4.35        10-yr. T-infl.   4.38   4.39   3.87        10-yr. T-note   6.51   6.53   4.86        30-yr. T-bond   6.54   6.56   5.27        Telephone bd.   8.51   8.51   6.87        Municipal bds.   6.26   6.27   5.20          (Sources: Salomon Smith Barney; Telerate;  The Bond Buyer)
+- Title: Merrill Lynch Reimburses Client For Loss Linked to Ex-Employee
+Summary: Merrill Lynch & Co says it reimbursed money to client Arab International Bank and is pursuing prosecution of former Egyptian employee, Ashraf Raffa, who may have misappropriated funds; Merrill pays back about $40 million; Raff was arrested in Egypt on Dec 9, 1999; it is trying to recover misappropriated money through legal proceedings; Raffa is believed to have made several transfers of fixed income securities from Arab International Bank's funds to account with UBS AG in Geneva between 1996 and 1998 by forging signature of former employee of bank who died three months before transactions started (M)
+- Title: SOAPBOX; My Y2K Crash
+Summary: Sara Nuss-Galles article describes her preparations in event of Y2K crash and notes that only thing that went wrong was her outdoor clothesline crashed under weight of frozen sweaters (M)
+- Title: Biggest Plunge in 18 Months For High-Flying Nasdaq Index : Markets Fall Hard On Rate Worries
+Summary:  The prospect of rising interest rates in the United States and Europe pushed major stock indexes down sharply Tuesday, although analysts said the drop probably reflected investors cashing in some of the spectacular gains of last year. 
+- Title: Accounts
+Summary: Liberty Funds, Boston, the marketing and distribution branch of the Liberty Financial Cos., to CGN Marketing and Creative Services, Boston, part of Epsilon Data Management, to handle its first account. Billings were estimated at $4 million to $5 million.  
+- Title: Lehman Helps to Reverse A Slide in Financial Stocks
+Summary: Lehman Brothers Holdings Inc. helped to reverse a slide in financial stocks yesterday by reporting better-than-expected fiscal fourth-quarter earnings, powered by a rebound in profit from trading stocks and bonds.    Lehman, the fourth-largest investment bank on Wall Street, reported that its earnings quadrupled to $301 million, or $2.28 a diluted share, in its fourth quarter, which ended Nov. 30. In the period a year earlier, when Lehman was recovering from a global financial crisis that wreaked havoc on bond markets, the firm earned just $74 million, or 51 cents a diluted share.  
+- Title: INSIDE
+Summary:  The Fund Investor's Burden    The big brokerage firms' in-house mutual funds have mostly mediocre records, yet many customers seem to remain their captives, left to carry them as a burden.   MONEY & BUSINESS
+- Title: BANK INDONESIA NEEDS CAPITAL
+Summary: Finance Min Bambang Sudibyo says Indonesian government will recapitalize its own central bank after state auditors indicate that Bank Indonesia has negative net worth; two new investigations into central bank are announced; photo (S)
+- Title: Higher Rates Mean Fewer New Munis
+Summary: Thomson Financial/Securities Data reports municipal bond sales for 1999 totaled $217 billion, down from $280 billion in 1998; says rising interest rates have deterred local governments and agencies from refinancing existing debt (S)
+- Title: STOCK PRICES DROP IN U.S. AND EUROPE
+Summary: Stock prices fell sharply in the United States and Europe yesterday on concerns that interest rates will rise higher than had been anticipated. End-of-year tax moves and investing strategies were also cited as reasons.    The Dow Jones industrial average had its worst day since the autumn of 1998, when world markets were roiled by Asian economic problems and the collapse of the Russian ruble.  
+- Title: Treasury Prices Fall Amid Concern Fed Will Raise Rates
+Summary: Treasury prices fell sharply yesterday on the first trading day of the new year. As investor fears about the Year 2000 problem eased, they were replaced with a new one: that the Federal Reserve will begin raising interest rates aggressively.    Bonds came under pressure early, falling victim to the selling of issues bought as a safe haven before the changeover to 2000, sending yields to their highest levels in more than two years. Yields inched higher when the National Association of Purchasing Management's index of factory activity showed it had expanded for the 11th month in a row, and an index of prices paid by manufacturers rose.  
+- Title: The 3 Main U.S. Stock Gauges Rally to End a Turbulent Week
+Summary: Dow Jones industrial average gains 269.30 points, or 2.4 percent, to close at record 11,522.56; Standard & Poor's 500-stock index rises 38.02 points, or 2.7 percent, to 1,441.47; Nasdaq composite index gains 155.49 points, or 4.2 percent, to close at 3,882.62; Treasury bond and note prices fall; benchmark 30-year bond gains 6/32, to 94 18/32; yield drops to 6.54 percent, from 6.56 percent; graph on Dow Jones industrial average; charts on stocks with large price percentage gains and loses and US key interest rates (M)
+- Title: Ex-Bank Executive to Pay $1 Million Fine
+Summary: A former executive at the Bank of Tokyo-Mitsubishi Trust Company has agreed to pay a fine of more than $1 million to settle insider trading charges, regulators said today. A former investment banking associate at Citigroup Inc.'s Salomon Smith Barney Inc. also agreed with settle charges in the case.    The Securities and Exchange Commission alleged that Richard Ference, a former vice president at the Japanese bank's New York office, parlayed investment tips from Kevin Kirkbride, formerly with Salomon Smith Barney, into more than $1 million in profits that the two men split between 1997 and 1999.  
+- Title: For Lottery Winner Who Wasn't, Bank Account Remains Frozen
+Summary: Susan Madakor was hoping for a free lunch but got frozen assets instead, when a judge in Manhattan ruled yesterday that she could not spend the remainder of $700,000 that was accidentally transferred into her bank account.     Ms. Madakor, a single mother in Brooklyn, was a receptionist at a Manhattan textile firm, eking out a living and wading through credit card debt, until a bizarre windfall in 1998 led her to make grand plans.   
+- Title: Seeing Fickle Fingers In a Nasdaq Downturn
+Summary: Interview with portfolio manager Kevin Landis (Firsthand Funds) on sharp 1999 run-up in Nasdaq stocks and this week's sell-off; photo (M)
+- Title: Chief Leaves Software Maker While Company Projects a Loss
+Summary: The Baan Company N.V., Europe's second-largest software company, said today that its chief executive had resigned and that it would report as much as $250 million in losses for the last quarter of 1999.    The twin announcements sent the Dutch company's stock down by 32 percent, erasing more than $1 billion in shareholder value. The shares fell 4.68 euros on the Amsterdam exchange to 10.10 euros, or about $10.40. Baan shares traded in the United States fell $4.6875, to $10.125.  
+- Title: FREEMARKETS TO LOSE GENERAL MOTORS AS CLIENT
+Summary: Shares of Freemarkets Inc. plunged yesterday after reports circulated that a client, the General Motors Corporation, was switching to another online auction service. Freemarkets' chief executive, Glen Meakem, said the loss of G.M.'s business to Commerce One Inc. should not affect its performance in 2000. But the company's stock fell $63.375 a share, to $279, in Nasdaq trading. Freemarkets' initial public offering of $48 a share in December was one of the most successful of 1999. David Garrity, an analyst for Dresdner Kleinwort Benson, said in a research note Monday that Freemarkets would probably lose the G.M. account. Commerce One's shares rose $14.875, to $218.50, in Nasdaq trading yesterday.  
+- Title: Equities' Fall Spurs Buying Of Treasuries
+Summary: Prices of Treasury securities rose modestly yesterday, up for the second time in three days as a downturn in overseas stock markets and expectations of further losses in the United States equity market encouraged traders to buy fixed-income securities.    The price of the benchmark 30-year bond increased 23/32 to 94 12/32. The bond's yield, which moves in the opposite direction from its price, fell to 6.56 percent from 6.62 percent on Wednesday.  
+- Title: If It Were Only the Flu Going Around . . .
+Summary: Turbulent trading in Nasdaq stocks in latest week reviewed; Nasdaq composite index fell 400 points, or nearly 10 percent, before trimming loss to 4.6 percent for week on final trading day; graphs of stocks in news; tables (M)
+- Title: Defanging the Great Inflationary Forces
+Summary: Louis Uchitelle Economic View column on failure of jump in oil prices, strong consumer demand and labor shortage to greatly spur United States inflation; questions why bond traders and Federal Reserve remain convinced that robust economy will spur inflation; warns Federal Reserve tactic of driving up interest rates in anticipation of inflation endangers economy; graph of crude oil prices (M)
+- Title: January 2-8; Problems? What Problems?
+Summary: Don't believe anyone who tells you there were no Year 2000 computer problems. There was a baby with a birth certificate stating she was 100 years old. A couple of people briefly had small fortunes magically appear in their bank accounts. A Web site reviewing the performance of mutual funds appeared to be reporting from the Year 19100.   
+- Title: INDONESIAN CENTRAL BANK PLAN
+Summary: Finance Minister Bambang Sudibyo said the Indonesian government would recapitalize the central bank in March, but the exact amount of the funds was still being calculated. A recent audit showed that the central bank was close to insolvency. Officials have tried to restore confidence, saying the government is determined to restore the bank's capital position.  
+- Title: Conflicted Auditors
+Summary: Editorial on warns violationsÃ¯
+- Title: St. Petersburg Times Debt Is Paid Back by Its Parent
+Summary: In a move that ensured the durability of one of the country's most unusual newspaper ownership arrangements, the company that publishes The St. Petersburg Times has paid off a $30 million debt to the nonprofit institute that owns it.    Andrew Barnes, chief executive of Times Publishing, parent of The St. Petersburg Times, said in a Dec. 26 letter in the newspaper that the debt to the Poynter Institute for Media Studies had been paid.  
+- Title: Dow Rebounds as World Watches : Asian Markets Join European Sell-Off
+Summary:  In some of the sharpest market movements since the Asian financial crisis ended last year, stock prices across Asia and Europe plunged Wednesday in response to major falls in U.S. markets Tuesday. 
+- Title: Still Thirsty
+Summary: Not every portfolio overflowed with profits last year. Warren E. Buffett, the investing sage from Omaha, saw the share price of his Berkshire Hathaway holding company decline 20 percent, for its first negative year since 1990.  
+- Title: After Crisis, Reform Bills Languish In Brazil
+Summary: Pres Fernando Henrique Cardoso summons lawmakers back to Brasilia for special session to consider his 2000 budget; congressional leaders, mindful of local elections, have dismissed his austerity package and countered with proposals of their own that would limit presidential powers and dip further into federal purse; just one year ago, currency crisis in Brazil sparked fears that country's economy was headed toward meltdown; growth has resumed, and it is once again business as usual in Congress (M)
+- Title: Rally Ends Abruptly in Asia As Stock Markets Plummet
+Summary: Stock markets across much of Asia plummeted today, abruptly ending a post-millennium rally, as investors here reacted with alarm to Wall Street's stumble on Tuesday.    Fears that the United States plans to raise interest rates prompted investors to dump shares in blue-chip companies from Seoul to Singapore. The selloff was most severe in Hong Kong, where the benchmark Hang Seng index plunged 7.2 percent, or 1,226 points, its second-largest point loss in history.  
+- Title: Corrections
+Summary: An article on Dec. 22 about the denial of an Export-Import Bank loan to Russia misidentified the Wall Street investment house where James A. Harmon worked before he became the bank's chairman and president. It was Schroder Wertheim & Co. (now known as Schroder & Company), not Goldman Sachs.      
+- Title: ITALY DEFICIT SHRINKS
+Summary: Italian government reports budget deficit declined by almost half, to $16.4 billion, after tax evaders were forced to pay up (S)
+- Title: Sears Expects Robust Earnings, But Analysts Doubt a Recovery
+Summary: Sears, Roebuck & Company said yesterday that its fourth-quarter earnings would sharply exceed expectations, but analysts cautioned against characterizing the anticipated profit increase as a sign that the troubled merchant had turned its fortunes around.    Sears, based in Hoffman Estates, Ill., will not disclose its earnings until later this month, though it said it expected them to rise by as much as 20 percent compared with the results in the quarter a year earlier.  
+- Title: Attacks on Encryption Code Raise Questions About Computer Vulnerability
+Summary: Members of the computer security industry -- the folks who keep credit card numbers safe from prying eyes on the Internet, among other things -- can be a contentious bunch. Competition, after all, often consists of trying to break the other guy's code-scrambling technology in order to sell a fix or alternative product.    But even by those standards, the industry is girding for an especially nasty fight when the annual RSA conference is held early this month.   
+- Title: After a Troubled Year for Bonds, a Way to Play the Gap in Yields
+Summary: Experts say relatively wide spreads between yields on corporate and mortgage-backed bonds and Treasury bonds of same maturity may make it good time to invest in bond funds; table of bond-fund returns (M)
+- Title: Humana Quarterly Charge Will Result in Loss in 1999
+Summary: Humana Inc., the troubled managed-care company, said yesterday that it would take a pretax charge of $400 million to $500 million in the fourth quarter, the latest in a series of charges and one-time items. The latest charge will result in a loss for 1999, wiping out operating profits projected at 63 cents a share.     The write-off reflects disappointing results from Humana's 1997 purchase of the Physicians Corporation of America for $270 million in cash and $130 million in debt. Humana indicated that it would lower the value assigned to good will in the purchase, which suggests that the price, which was considered low at the time, was still too high.  
+- Title: TALKS END ON DAEWOO DEBT
+Summary: The South Korean government scrapped talks with a committee representing foreign creditors of the Daewoo Group and will instead hold debt-buyout negotiations with overseas lenders of each affiliate. Oh Ho Gen, the head of the government-led Corporate Restructuring Coordination Committee, said the move would lead the government to place the group's flagship, the Daewoo Corporation, into court receivership.   Samuel Len      
+- Title: Between Wall Street and Silicon Valley, a New Lexicon
+Summary: Trying to keep abreast of new terminology in worlds of finance and high technology is daunting task; listing of basic business, technology and financial terms that any layman might encounter when shopping for a computer, researching stock on Internet, sorting through e-mail or reading about global business; drawings (M)
+- Title: The Exodus Of the Risk Takers
+Summary: my money, my life: the exodus of the r
+- Title: Lucent Warns First-Quarter Earnings Will Disappoint
+Summary: January 6, 2000
+- Title: Stocks Begin The New Year On Mixed Note
+Summary: Stocks began the new year with a topsy-turvy performance yesterday, as technology and Internet shares bolted to new records even as broad swaths of the market slumped in the wake of a sharp rise in long-term interest rates.     Observers who only note the closing quotes for major market averages would probably comment that the Nasdaq composite index continued to perform as it did throughout much of December, when it rose in what seemed like a straight line.   
+- Title: Bugs in the Bug Fixer
+Summary:  To the Editor:    I downloaded the trial Norton Antivirus 2000 program from the Microsoft Web site, as suggested in ''Viruses and Their Cures'' (Dec. 16). What a disaster.  
+============================================================
+
+SUCCESS: Differentiated RAG signals generated.
+

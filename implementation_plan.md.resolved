@@ -1,0 +1,60 @@
+# Standalone RAG Pipeline for Trading Research
+
+This plan focuses on building a functional Retrieval-Augmented Generation (RAG) system to process 20 years of news data. It serves as a backend prototype to generate differentiated "Information Signals" (Gaussian vs. Power Law) based on historical events.
+
+## RAG Architecture
+
+```mermaid
+graph TD
+    A[News Data: merged.csv] --> B[RAG API]
+    B --> E[Vector Index: FAISS/ChromaDB]
+    B -- "Query Date" --> E
+    E -- "Top-K Relevant News" --> F[Differentiated Summarizer]
+    F --> G["Gaussian Signal (Stable Trends)"]
+    F --> H["Power Law Signal (Tail Risks)"]
+```
+
+## Core Components
+
+## RAG Design Components
+
+### 1. Indexing Engine
+- **Target**: [merged.csv](file:///c:/Users/PRANAV/Documents/rubix/finx/merged.csv) (1.25GB).
+- **Tooling**: ChromaDB or FAISS for local storage. `SentenceTransformers` for embeddings.
+- **Optimization**: Index headlines and short descriptions for speed; use `full_text` for depth in final summaries.
+
+### 2. Differentiated Retrieval & Summarization
+- **Gaussian Strategy**: Summarizes news into "Sentiment Scores" and aggregate economic indicators (e.g., "The mood is bullish/bearish").
+- **Power Law Strategy**: Scans for "Anomaly Signals" or "Structural Shifts" (e.g., "Systemic risk identified in banking sector").
+
+### 3. 128d Sentiment Score Generation
+We need to generate a 128-dimensional continuous vector representing the 'sentiment/signal' of the retrieved news.
+**Architecture Option Chosen:**
+*   **FinBERT + PyTorch Compression:** Use `ProsusAI/finbert` (768d) to encode the news sentiment. We will extract the 768d [CLS] layer representation from the `AutoModel` and then compress it down to exactly 128 dimensions using a PyTorch `nn.Linear(768, 128)` projection layer.
+
+## Proof of Progress for Mentor
+
+To show progress tomorrow, we will develop:
+1. **RAG Prototype Script**: A CLI tool where the mentor can input a date and see the two different signals.
+2. **Indexing Benchmark**: Statistics on how many articles have been indexed and retrieval latency.
+
+## Next Steps (Execution)
+- [ ] **Prototype Script**: Create `rag_v1.py` for indexing a subset (e.g., 2008-2010).
+- [ ] **Temporal Query Logic**: Implement the filter to ensure news is retrieved ONLY from the window *preceding* the input date.
+
+## Progress for Mentor (Meeting Tomorrow)
+We can demonstrate "Proof of Progress" by:
+1. **RAG Design Document**: This architectural overview.
+2. **Indexing Script**: A functional script that builds a local vector index from [merged.csv](file:///c:/Users/PRANAV/Documents/rubix/finx/merged.csv).
+3. **Retrieval Demo**: A sample retrieval showing relevant news for a specific historical date (e.g., the 2008 Financial Crisis).
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- `pytest` for the `get_market_context` function to ensure it never retrieves future news (Zero Look-ahead).
+- Benchmark embedding generation speed for the 1.25GB dataset.
+
+### Manual Verification
+- Manually review summaries generated for known "Black Swan" events (COVID-19, 2008 Crash) to ensure the LLM captures the correct signal.
