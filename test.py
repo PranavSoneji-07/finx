@@ -1,45 +1,84 @@
-def main():
-    data = [0] * 12
-    rec = [0] * 12
+import pandas as pd
 
-    print("Enter 7 data bits (separated by space):")
-    bits = list(map(int, input().split()))
+# =========================
+# LOAD FILES
+# =========================
+price_data = pd.read_csv("price_data.csv")
+portfolio_data = pd.read_csv("portfolio_data.csv")
 
-    # Assign data bits to positions
-    data[3], data[5], data[6], data[7], data[9], data[10], data[11] = bits
+# Clean dates (important)
+price_data["Date"] = pd.to_datetime(price_data["Date"]).dt.strftime("%Y-%m-%d")
+portfolio_data["Date"] = pd.to_datetime(portfolio_data["Date"]).dt.strftime("%Y-%m-%d")
 
-    # Calculate parity bits
-    data[1] = data[3] ^ data[5] ^ data[7] ^ data[9] ^ data[11]
-    data[2] = data[3] ^ data[6] ^ data[7] ^ data[10] ^ data[11]
-    data[4] = data[5] ^ data[6] ^ data[7]
-    data[8] = data[9] ^ data[10] ^ data[11]
+# =========================
+# UNIQUE DATE SETS
+# =========================
+price_dates = set(price_data["Date"])
+portfolio_dates = set(portfolio_data["Date"])
 
-    print("\nGenerated Hamming Code:", end=" ")
-    for i in range(1, 12):
-        print(data[i], end="")
-    
-    print("\n\nEnter received 11 bits:")
-    rec_input = list(map(int, input().split()))
-    for i in range(1, 12):
-        rec[i] = rec_input[i-1]
+# =========================
+# CHECK 1: Missing portfolio dates
+# =========================
+missing_portfolio = sorted(list(price_dates - portfolio_dates))
 
-    # Syndrome calculation
-    s1 = rec[1] ^ rec[3] ^ rec[5] ^ rec[7] ^ rec[9] ^ rec[11]
-    s2 = rec[2] ^ rec[3] ^ rec[6] ^ rec[7] ^ rec[10] ^ rec[11]
-    s4 = rec[4] ^ rec[5] ^ rec[6] ^ rec[7]
-    s8 = rec[8] ^ rec[9] ^ rec[10] ^ rec[11]
+print("\n=========================")
+print("📉 MISSING PORTFOLIO DATES")
+print("=========================")
+print(f"Total missing: {len(missing_portfolio)}")
 
-    error_pos = (s8 * 8) + (s4 * 4) + (s2 * 2) + s1
+if len(missing_portfolio) > 0:
+    print("Sample missing dates:")
+    print(missing_portfolio[:10])
+else:
+    print("✅ No missing portfolio dates")
 
-    if error_pos == 0:
-        print("\nNo error detected.")
-    else:
-        print(f"\nError detected at position: {error_pos}")
-        rec[error_pos] = 1 - rec[error_pos]  # Flip bit
+# =========================
+# CHECK 2: Extra portfolio dates (should not happen ideally)
+# =========================
+extra_portfolio = sorted(list(portfolio_dates - price_dates))
 
-        print("Corrected Code:", end=" ")
-        for i in range(1, 12):
-            print(rec[i], end="")
+print("\n=========================")
+print("📈 EXTRA PORTFOLIO DATES")
+print("=========================")
+print(f"Total extra: {len(extra_portfolio)}")
 
-if __name__ == "__main__":
-    main()
+if len(extra_portfolio) > 0:
+    print("Sample extra dates:")
+    print(extra_portfolio[:10])
+else:
+    print("✅ No extra portfolio dates")
+
+# =========================
+# CHECK 3: DUPLICATES IN PORTFOLIO
+# =========================
+duplicates = portfolio_data["Date"].duplicated().sum()
+
+print("\n=========================")
+print("🔁 DUPLICATE PORTFOLIO DATES")
+print("=========================")
+print(f"Duplicate count: {duplicates}")
+
+# =========================
+# CHECK 4: SORTING
+# =========================
+is_sorted = portfolio_data["Date"].is_monotonic_increasing
+
+print("\n=========================")
+print("📊 SORTING CHECK")
+print("=========================")
+print(f"Portfolio sorted: {is_sorted}")
+
+# =========================
+# FINAL VERDICT
+# =========================
+print("\n=========================")
+print("🧠 FINAL VERDICT")
+print("=========================")
+
+if len(missing_portfolio) == 0 and duplicates == 0:
+    print("✅ DATA IS ALIGNED — problem is in frontend logic")
+else:
+    print("❌ DATA MISALIGNED — THIS IS YOUR BUG")
+    print("👉 You MUST forward-fill portfolio data")
+
+print("\nDone.\n")

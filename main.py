@@ -5,7 +5,7 @@ import pandas_ta_classic as ta
 
 TICKERS = ["AAPL", "MSFT", "NVDA", "TSLA", "KO", "JPM", "XOM", "SPY"]
 START_DATE = "2000-01-01"
-END_DATE = "2026-03-10"
+END_DATE = "2026-04-10"
 N_RAG_DIM = 128
 
 # Your exact requested feature names

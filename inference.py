@@ -1,95 +1,132 @@
 import os
-import numpy as np
 import pandas as pd
+import numpy as np
 from stable_baselines3 import PPO
 
-from trading_env2 import GaussianTradeEnv, FatTailTradeEnv, TICKERS, INITIAL_BALANCE, TRADING_DAYS_PER_YEAR
+# Import your V4 environments
+from trading_env4 import (
+    GaussianTradeEnv,
+    FatTailTradeEnv,
+    GaussianNoRAGTradeEnv,
+    FatTailNoRAGTradeEnv
+)
 
-def load_data(parquet_path: str) -> pd.DataFrame:
-    print(f"Loading {parquet_path}...")
-    return pd.read_parquet(parquet_path)
+TICKERS = ["AAPL", "MSFT", "NVDA", "TSLA", "KO", "JPM", "XOM", "SPY"]
 
-def run_evaluation(env_class, df, agent_name):
-    model_path = f"./models/{agent_name}/best_model.zip"
+# Map each agent to its specific environment, model path, and the FULL dataset
+AGENTS = [
+    {
+        "name": "gauss_rag",
+        "env_class": GaussianTradeEnv,
+        "model_path": "./models/V4/gaussian_rag/best_model.zip",
+        "data_path": "full_multimodal_gaussian.parquet"
+    },
+    {
+        "name": "fattail_rag",
+        "env_class": FatTailTradeEnv,
+        "model_path": "./models/V4/fattail_rag/best_model.zip",
+        "data_path": "full_multimodal_power.parquet"
+    },
+    {
+        "name": "gauss_tech",
+        "env_class": GaussianNoRAGTradeEnv,
+        "model_path": "./models/V4/gaussian_no_rag/best_model.zip",
+        "data_path": "full_tech_only.parquet"
+    },
+    {
+        "name": "fattail_tech",
+        "env_class": FatTailNoRAGTradeEnv,
+        "model_path": "./models/V4/fattail_no_rag/best_model.zip",
+        "data_path": "full_tech_only.parquet"
+    }
+]
+
+def run_agent_inference(agent_config):
+    agent_name = agent_config["name"]
+    model_path = agent_config["model_path"]
+    data_path = agent_config["data_path"]
+    EnvClass = agent_config["env_class"]
+    
+    print(f"\n🤖 Booting up Agent: {agent_name}...")
+    
+    if not os.path.exists(data_path):
+        raise FileNotFoundError(f"Missing data file: {data_path}")
     if not os.path.exists(model_path):
-        print(f"Warning: No model found at {model_path}")
-        return None
-
-    env = env_class(df, verbose=False)
+        raise FileNotFoundError(f"Missing model file: {model_path}")
+        
+    # Load Data and Model
+    df = pd.read_parquet(data_path)
     model = PPO.load(model_path)
+    
+    # Initialize Environment
+    env = EnvClass(df, verbose=False) 
+    
     obs, info = env.reset()
     done = False
     
+    history = []
+    
+    print(f"   -> Extracting daily brain-states for 26-year simulation...")
+    
     while not done:
-        action, _ = model.predict(obs, deterministic=True)
+        action, _states = model.predict(obs, deterministic=True)
         obs, reward, terminated, truncated, info = env.step(action)
         done = terminated or truncated
-
-    metrics = env.get_episode_metrics()
+        
+        # ==========================================
+        # ⚠️ CRITICAL EXTRACTION STEP ⚠️
+        # We need the Date, Portfolio Value, and Weights for THIS specific step.
+        # If these are not in 'info', you might need to pull them directly from the env 
+        # e.g., current_date = env.unwrapped.current_date
+        # ==========================================
+        current_date = info.get('date') or env.unwrapped.current_date 
+        portfolio_value = info.get('portfolio_value') or env.unwrapped.portfolio_value
+        weights = info.get('weights') or env.unwrapped.current_weights 
+        
+        # Append the state for all 8 tickers
+        for i, ticker in enumerate(TICKERS):
+            
+            history.append({
+                "Date": current_date,
+                "Ticker": ticker,
+                f"weight_{agent_name}": float(weights[i]),
+                f"port_val_{agent_name}": float(portfolio_value)
+            })
+        
+        
     env.close()
-    return metrics
-
-def run_spy_benchmark(df):
-    """Simulates a 100% SPY Buy & Hold strategy using the environment logic."""
-    env = GaussianTradeEnv(df, verbose=False) # Use either env, math is the same
-    obs, info = env.reset()
-    spy_idx = TICKERS.index("SPY")
-    done = False
     
-    # Create a dummy action: 1.0 for SPY, 0.0 for everything else
-    spy_action = np.zeros(len(TICKERS))
-    spy_action[spy_idx] = 1.0 
+    # Clean up and return as a DataFrame
+    agent_df = pd.DataFrame(history)
+    agent_df['Date'] = pd.to_datetime(agent_df['Date'])
+    return agent_df
 
-    while not done:
-        # We use a static action (100% SPY) every single day
-        obs, reward, terminated, truncated, info = env.step(spy_action)
-        done = terminated or truncated
+def main():
+    print("==================================================")
+    print("🚀 STARTING MASTER INFERENCE RUN (2000-2026)")
+    print("==================================================")
+    
+    all_results = []
 
-    metrics = env.get_episode_metrics()
-    env.close()
-    return metrics
+    for config in AGENTS:
+        try:
+            agent_df = run_agent_inference(config)
+            all_results.append(agent_df)
+        except Exception as e:
+            print(f"❌ Failed to run {config['name']}: {e}")
+            return
+
+    print("\n🔗 Merging Agent Results...")
+    # Merge all 4 dataframes together on Date and Ticker
+    final_df = all_results[0]
+    for next_df in all_results[1:]:
+        final_df = pd.merge(final_df, next_df, on=["Date", "Ticker"], how="outer")
+
+    # Sort perfectly for the Next.js playback loop
+    final_df.sort_values(by=['Date', 'Ticker'], inplace=True)
+    final_df.to_csv("agent_weights_history.csv", index=False)
+    print("✅ SUCCESS: agent_weights_history.csv generated!")
 
 if __name__ == "__main__":
-    try:
-        test_df = load_data("data_test.parquet")
-    except FileNotFoundError:
-        print("Error: Could not find data_test.parquet.")
-        exit(1)
+    main()
 
-    # 1. Evaluate FatTail
-    print("\nRunning FatTail Agent Evaluation...")
-    fat_tail_results = run_evaluation(FatTailTradeEnv, test_df, "FatTail")
-
-    # 2. Evaluate Gaussian
-    print("Running Gaussian Agent Evaluation...")
-    gaussian_results = run_evaluation(GaussianTradeEnv, test_df, "Gaussian")
-
-    # 3. Run SPY Benchmark
-    print("Running S&P 500 Benchmark...")
-    spy_results = run_spy_benchmark(test_df)
-
-    # --- THE TRIPLE COMPARISON TABLE ---
-    print(f"\n{'='*85}")
-    print(f" FINAL SHOWDOWN: FAT-TAIL vs GAUSSIAN vs S&P 500 (2022-2026)")
-    print(f"{'='*85}")
-    print(f"  Metric             |  Fat-Tail Agent   |  Gaussian Agent   |  S&P 500 (SPY)")
-    print(f"  -------------------|-------------------|-------------------|------------------")
-    
-    def get_v(res, key, fmt_type):
-        if not res: return "N/A"
-        val = res.get(key, 0)
-        if fmt_type == 'pv': return f"${val:,.2f}"
-        if fmt_type == 'pct': return f"{val:.2%}"
-        if fmt_type == 'num': return f"{val:.4f}"
-        return str(val)
-
-    print(f"  Final PV           |  {get_v(fat_tail_results, 'final_portfolio_value', 'pv'):<17}|  {get_v(gaussian_results, 'final_portfolio_value', 'pv'):<17}|  {get_v(spy_results, 'final_portfolio_value', 'pv')}")
-    print(f"  Total Return       |  {get_v(fat_tail_results, 'total_return', 'pct'):<17}|  {get_v(gaussian_results, 'total_return', 'pct'):<17}|  {get_v(spy_results, 'total_return', 'pct')}")
-    print(f"  Annualised Return  |  {get_v(fat_tail_results, 'annualised_return', 'pct'):<17}|  {get_v(gaussian_results, 'annualised_return', 'pct'):<17}|  {get_v(spy_results, 'annualised_return', 'pct')}")
-    print(f"  Sharpe Ratio       |  {get_v(fat_tail_results, 'sharpe_ratio', 'num'):<17}|  {get_v(gaussian_results, 'sharpe_ratio', 'num'):<17}|  {get_v(spy_results, 'sharpe_ratio', 'num')}")
-    print(f"  Max Drawdown       |  {get_v(fat_tail_results, 'max_drawdown', 'pct'):<17}|  {get_v(gaussian_results, 'max_drawdown', 'pct'):<17}|  {get_v(spy_results, 'max_drawdown', 'pct')}")
-    
-    if fat_tail_results and gaussian_results:
-        diff = fat_tail_results['total_return'] - gaussian_results['total_return']
-        print(f"\n  RESEARCH RESULT: Fat-Tail Outperformed Gaussian by {diff:+.2%}")
-    print(f"{'='*85}\n")
